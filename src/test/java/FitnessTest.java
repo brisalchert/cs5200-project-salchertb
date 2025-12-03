@@ -1,6 +1,5 @@
 import static org.junit.Assert.assertEquals;
 
-import fitness.FitnessRunner;
 import java.io.ByteArrayOutputStream;
 import java.io.PrintStream;
 import org.junit.Test;

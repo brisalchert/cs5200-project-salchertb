@@ -12,6 +12,11 @@ import fitness.model.Workout;
  */
 public interface FitnessView {
   /**
+   * Displays the main menu with selections to the user.
+   */
+  void displayMainMenu();
+
+  /**
    * Displays the provided result message to the user.
    *
    * @param message the message to display

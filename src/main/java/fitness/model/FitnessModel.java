@@ -1,5 +1,6 @@
 package fitness.model;
 
+import java.sql.SQLException;
 import java.time.LocalDate;
 import java.util.List;
 
@@ -8,6 +9,32 @@ import java.util.List;
  * The model defines the available interactions with the MySQL database.
  */
 public interface FitnessModel {
+  /**
+   * Opens the connection to the Fitness Application's database. Throws an
+   * {@link IllegalStateException} if the connection is already open. Throws a {@link SQLException}
+   * if the database parameters are invalid. Throws a {@link ClassNotFoundException} if the MySQL
+   * database driver cannot be found.
+   *
+   * @param url the database url
+   * @param username the username for logging into the database
+   * @param password the password for logging into the database
+   * @throws IllegalStateException if the connection is already open
+   * @throws SQLException if the connection parameters are invalid
+   * @throws ClassNotFoundException if there is an error loading the database driver
+   */
+  void openConnection(String url, String username, String password)
+      throws IllegalStateException, SQLException, ClassNotFoundException;
+
+  /**
+   * Closes the connection to the Fitness Application's database. Throws an
+   * {@link IllegalStateException} if the connection is not open. Throws a {@link SQLException} if
+   * there is an error accessing the database.
+   *
+   * @throws IllegalStateException if the connection is not open
+   * @throws SQLException if there is a database access error
+   */
+  void closeConnection() throws IllegalStateException, SQLException;
+
   /**
    * Attempts to log in as an existing user with the provided username and password, returning
    * true if successful.
