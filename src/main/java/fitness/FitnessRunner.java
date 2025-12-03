@@ -1,7 +1,7 @@
 package fitness;
 
 /**
- * This class represents the main entry point for the Fitness Tracker aplication.
+ * This class represents the main entry point for the Fitness Tracker application.
  */
 public class FitnessRunner {
   /**
