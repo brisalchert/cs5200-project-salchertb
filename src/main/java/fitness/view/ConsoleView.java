@@ -16,6 +16,7 @@ public class ConsoleView implements FitnessView {
   public void displayMainMenu() {
     System.out.println("Welcome to the Fitness View!");
     System.out.println("Enter a command below to get started ('quit' to exit):");
+    System.out.println();
   }
 
   @Override

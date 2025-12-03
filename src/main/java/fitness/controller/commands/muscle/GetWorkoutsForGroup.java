@@ -25,7 +25,7 @@ public class GetWorkoutsForGroup implements Command {
   public void execute(FitnessModel model, FitnessView view) {
     List<Workout> workoutList = model.getWorkoutsForGroup(muscleGroup);
 
-    view.displayResultMessage("Listing workouts for the '" + muscleGroup + "' group:\n");
+    view.displayResultMessage("Listing workouts for the '" + muscleGroup + "' group:");
 
     for (Workout workout : workoutList) {
       view.displayWorkout(workout);

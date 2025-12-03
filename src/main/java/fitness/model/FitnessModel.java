@@ -74,7 +74,7 @@ public interface FitnessModel {
    * @param weight the body weight to record for the user
    * @throws IllegalStateException if there is no user logged in.
    */
-  void updateUserBodyWeight(double weight) throws IllegalStateException;
+  void updateUserBodyWeight(Double weight) throws IllegalStateException;
 
   /**
    * Updates the age associated with the currently logged-in user. Throws an
@@ -85,7 +85,7 @@ public interface FitnessModel {
    * @throws IllegalArgumentException if the age is invalid
    * @throws IllegalStateException    if there is no user logged in
    */
-  void updateUserAge(int age) throws IllegalArgumentException, IllegalStateException;
+  void updateUserAge(Integer age) throws IllegalArgumentException, IllegalStateException;
 
   /**
    * Updates the biological sex associated with the currently logged-in user. Throws an
@@ -506,4 +506,11 @@ public interface FitnessModel {
    * @throws IllegalArgumentException if the instructor does not exist
    */
   Instructor getInstructorDetails(String socialMediaName) throws IllegalArgumentException;
+
+  /**
+   * Returns a list of all instructors represented in the Fitness Application.
+   *
+   * @return the list of all instructors
+   */
+  List<Instructor> getAllInstructors();
 }

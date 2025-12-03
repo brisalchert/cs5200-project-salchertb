@@ -12,6 +12,7 @@ public class GetAllEquipment implements Command {
   @Override
   public void execute(FitnessModel model, FitnessView view) {
     List<String> equipmentList = model.getAllEquipment();
+    view.displayResultMessage("Showing all exercise equipment:");
 
     for (String equipment : equipmentList) {
       view.displayEquipment(equipment);

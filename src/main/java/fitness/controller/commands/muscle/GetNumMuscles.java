@@ -23,7 +23,7 @@ public class GetNumMuscles implements Command {
   public void execute(FitnessModel model, FitnessView view) {
     int numMuscles = model.getNumMuscles(muscleGroup);
     view.displayResultMessage(
-        "There are " + numMuscles + " muscles in the '" + muscleGroup + "' group."
+        "There are " + numMuscles + " muscles in the '" + muscleGroup + "' group"
     );
   }
 }

@@ -27,10 +27,10 @@ public class GetMuscleAliases implements Command {
   public void execute(FitnessModel model, FitnessView view) {
     List<String> aliasList = model.getMuscleAliases(muscleName, muscleGroup);
 
-    view.displayResultMessage("Muscle Aliases for '" + muscleName + "':\n");
+    view.displayResultMessage("Showing aliases for '" + muscleName + "':");
 
     for (String alias : aliasList) {
-      view.displayResultMessage(alias);
+      view.displayMuscle(alias);
     }
   }
 }

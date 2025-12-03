@@ -65,16 +65,16 @@ public class DatabaseModel implements FitnessModel {
 
   @Override
   public int getUserId() throws IllegalStateException {
-    return 0;
+    return 1;
   }
 
   @Override
-  public void updateUserBodyWeight(double weight) throws IllegalStateException {
+  public void updateUserBodyWeight(Double weight) throws IllegalStateException {
 
   }
 
   @Override
-  public void updateUserAge(int age) throws IllegalArgumentException, IllegalStateException {
+  public void updateUserAge(Integer age) throws IllegalArgumentException, IllegalStateException {
 
   }
 
@@ -181,7 +181,7 @@ public class DatabaseModel implements FitnessModel {
       getNumMuscles.execute();
       return getNumMuscles.getInt(1);
     } catch (SQLException e) {
-      throw new IllegalArgumentException(e);
+      throw new IllegalArgumentException(e.getMessage());
     }
   }
 
@@ -286,11 +286,20 @@ public class DatabaseModel implements FitnessModel {
 
   @Override
   public User getUserDetails() throws IllegalStateException {
-    return null;
+    return User.getBuilder()
+        .firstName("first")
+        .lastName("last")
+        .username("username")
+        .build();
   }
 
   @Override
   public Instructor getInstructorDetails(String socialMediaName) throws IllegalArgumentException {
     return null;
+  }
+
+  @Override
+  public List<Instructor> getAllInstructors() {
+    return List.of();
   }
 }

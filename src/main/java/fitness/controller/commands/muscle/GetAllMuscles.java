@@ -17,7 +17,7 @@ public class GetAllMuscles implements Command {
     view.displayResultMessage("Showing all muscles:");
 
     for (String muscle : muscleList) {
-      view.displayResultMessage(muscle);
+      view.displayMuscle(muscle);
     }
   }
 }

@@ -16,7 +16,7 @@ public class GetAllMuscleGroups implements Command {
     view.displayResultMessage("Showing all muscle groups:");
 
     for (String group : muscleGroups) {
-      view.displayResultMessage(group);
+      view.displayMuscleGroup(group);
     }
   }
 }

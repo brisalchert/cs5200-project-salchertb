@@ -23,6 +23,6 @@ public class CreateExercise implements Command {
   @Override
   public void execute(FitnessModel model, FitnessView view) {
     model.createExercise(exercise);
-    view.displayResultMessage("Successfully created exercise");
+    view.displayResultMessage("Successfully created exercise '" + exercise.name + "'");
   }
 }
