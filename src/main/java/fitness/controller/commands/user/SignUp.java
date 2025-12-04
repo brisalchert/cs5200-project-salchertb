@@ -30,7 +30,7 @@ public class SignUp implements Command {
 
   @Override
   public void execute(FitnessModel model, FitnessView view) {
-    model.signUp(username, password, firstName, lastName);
+    model.signUp(firstName, lastName, username, password);
     view.displayResultMessage("Successfully signed up as user '" + username + "'");
   }
 }

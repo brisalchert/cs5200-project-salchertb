@@ -1,6 +1,8 @@
 package fitness.view;
 
+import fitness.model.Equipment;
 import fitness.model.Exercise;
+import fitness.model.ExerciseLog;
 import fitness.model.Instructor;
 import fitness.model.Routine;
 import fitness.model.User;
@@ -74,7 +76,7 @@ public interface FitnessView {
    *
    * @param exerciseLog the single-exercise log to display
    */
-  void displayExerciseLog(String exerciseLog);
+  void displayExerciseLog(ExerciseLog exerciseLog);
 
   /**
    * Displays the name of the given muscle group to the user.
@@ -95,7 +97,7 @@ public interface FitnessView {
    *
    * @param equipmentDetails the details of the piece of equipment
    */
-  void displayEquipment(String equipmentDetails);
+  void displayEquipment(Equipment equipmentDetails);
 
   /**
    * Displays the information of the provided user object to the user.

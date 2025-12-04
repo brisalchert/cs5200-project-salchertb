@@ -1,7 +1,6 @@
 package fitness.model;
 
 import java.sql.SQLException;
-import java.time.LocalDate;
 import java.util.List;
 
 /**
@@ -69,12 +68,14 @@ public interface FitnessModel {
 
   /**
    * Updates the body weight associated with the currently logged-in user. Throws an
+   * {@link IllegalArgumentException} if the provided body weight is invalid. Throws an
    * {@link IllegalStateException} if there is no user logged in.
    *
    * @param weight the body weight to record for the user
+   * @throws IllegalArgumentException if the provided body weight is invalid
    * @throws IllegalStateException if there is no user logged in.
    */
-  void updateUserBodyWeight(Double weight) throws IllegalStateException;
+  void updateUserBodyWeight(Double weight) throws IllegalArgumentException, IllegalStateException;
 
   /**
    * Updates the age associated with the currently logged-in user. Throws an
@@ -139,25 +140,23 @@ public interface FitnessModel {
    * date is in the future, or the weights or reps are invalid. Throws an
    * {@link IllegalStateException} if there is no user logged in.
    *
-   * @param exerciseName  the name of the exercise
-   * @param datePerformed the date the exercise was performed
-   * @param weight        the weight lifted for the exercise, or null
-   * @param reps          the number of reps performed, or null
+   * @param log the exercise log details
    * @return a string indicating whether a previous performance was overridden or not
    * @throws IllegalArgumentException if the input parameters are invalid for logging an exercise
    * @throws IllegalStateException    if there is no user logged in
    */
-  String logUserExercise(String exerciseName, LocalDate datePerformed, Double weight,
-                         Integer reps) throws IllegalArgumentException, IllegalStateException;
+  String logUserExercise(ExerciseLog log) throws IllegalArgumentException, IllegalStateException;
 
   /**
    * Creates a new workout with the given information. Throws an {@link IllegalArgumentException}
-   * if the workout with the provided name already exists.
+   * if the workout with the provided name already exists. Throws an {@link IllegalStateException}
+   * if there is no user logged in.
    *
    * @param workout the workout to create
    * @throws IllegalArgumentException if the workout already exists
+   * @throws IllegalStateException    if there is no user logged in
    */
-  void createWorkout(Workout workout) throws IllegalArgumentException;
+  void createWorkout(Workout workout) throws IllegalArgumentException, IllegalStateException;
 
   /**
    * Deletes the workout with the given name, assuming the creator is the currently logged-in user.
@@ -172,12 +171,14 @@ public interface FitnessModel {
 
   /**
    * Creates a new routine with the given information. Throws an {@link IllegalArgumentException}
-   * if the routine with the provided details already exists.
+   * if the routine with the provided details already exists. Throws an
+   * {@link IllegalStateException} if there is no user logged in.
    *
    * @param routine the routine to create
    * @throws IllegalArgumentException if the routine already exists
+   * @throws IllegalStateException    if there is no user logged in
    */
-  void createRoutine(Routine routine) throws IllegalArgumentException;
+  void createRoutine(Routine routine) throws IllegalArgumentException, IllegalStateException;
 
   /**
    * Deletes the routine with the given name, assuming the creator is the currently logged-in user.
@@ -378,7 +379,7 @@ public interface FitnessModel {
    *
    * @return the list of all exercise equipment
    */
-  List<String> getAllEquipment();
+  List<Equipment> getAllEquipment();
 
   /**
    * Gets a list of all logged exercise performances for the currently logged-in user. Throws an
@@ -387,7 +388,7 @@ public interface FitnessModel {
    * @return the list of all logged exercise performances.
    * @throws IllegalStateException if there is no user logged in.
    */
-  List<String> getUserLogs() throws IllegalStateException;
+  List<ExerciseLog> getUserLogs() throws IllegalStateException;
 
   /**
    * Returns a list of all workouts in the given routine. The creator of the routine is assumed
@@ -416,17 +417,17 @@ public interface FitnessModel {
       throws IllegalArgumentException, IllegalStateException;
 
   /**
-   * Returns a string representation of the user's personal record (PR) for the given exercise,
+   * Returns an exercise log with the user's personal record (PR) for the given exercise,
    * where the PR is assumed to be the exercise performance with the highest weight lifted. Throws
    * an {@link IllegalArgumentException} if the exercise does not exist. Throws an
    * {@link IllegalStateException} if there is no user logged in.
    *
    * @param exerciseName the name of the exercise
-   * @return the string representation of the exercise performance with the highest weight
+   * @return the exercise log with the highest weight
    * @throws IllegalArgumentException if the exercise does not exist
    * @throws IllegalStateException    if there is no user logged in
    */
-  String getUserPr(String exerciseName) throws IllegalArgumentException, IllegalStateException;
+  ExerciseLog getUserPr(String exerciseName) throws IllegalArgumentException, IllegalStateException;
 
   /**
    * Returns a list of all workouts that involve the given muscle group. Throws an

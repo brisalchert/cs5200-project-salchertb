@@ -1,6 +1,8 @@
 package fitness.view;
 
+import fitness.model.Equipment;
 import fitness.model.Exercise;
+import fitness.model.ExerciseLog;
 import fitness.model.Instructor;
 import fitness.model.Routine;
 import fitness.model.User;
@@ -14,7 +16,7 @@ import fitness.model.Workout;
 public class ConsoleView implements FitnessView {
   @Override
   public void displayMainMenu() {
-    System.out.println("Welcome to the Fitness View!");
+    System.out.println("Welcome to the Fitness Tracker!");
     System.out.println("Enter a command below to get started ('quit' to exit):");
     System.out.println();
   }
@@ -31,32 +33,67 @@ public class ConsoleView implements FitnessView {
 
   @Override
   public void displayExercise(Exercise exercise) {
-    System.out.println(exercise);
+    String result = "Exercise Name: " + exercise.name + "\n"
+        + "\t" + "Difficulty: " + exercise.difficulty + "\n"
+        + "\t" + "Description: " + exercise.description + "\n"
+        + "\t" + "Equipment: " + exercise.equipmentName + "\n";
+
+    System.out.println(result);
   }
 
   @Override
   public void displayWorkout(Workout workout) {
-    System.out.println(workout);
+    String result = "Workout Name: " + workout.name + "\n"
+        + "\t" + "Creator ID: " + workout.creatorId + "\n"
+        + "\t" + "Type: " + workout.workoutType + "\n"
+        + "\t" + "Duration: " + workout.duration + " minutes\n"
+        + "\t" + "Description: " + workout.description + "\n";
+
+    System.out.println(result);
   }
 
   @Override
   public void displayWorkoutExercise(Exercise exercise, Integer numSets) {
-    System.out.println(exercise + ", " + numSets);
+    String result = "Exercise Name: " + exercise.name + "\n"
+        + "\t" + "Difficulty: " + exercise.difficulty + "\n"
+        + "\t" + "Description: " + exercise.description + "\n"
+        + "\t" + "Equipment: " + exercise.equipmentName + "\n"
+        + "\t" + "Sets: " + numSets + "\n";
+
+    System.out.println(result);
   }
 
   @Override
   public void displayRoutine(Routine routine) {
-    System.out.println(routine);
+    String result = "Routine Name: " + routine.name + "\n"
+        + "\t" + "Creator ID: " + routine.creatorId + "\n"
+        + "\t" + "Involvement Level: " + routine.involvementLevel + "\n"
+        + "\t" + "Description: " + routine.description + "\n";
+
+    System.out.println(result);
   }
 
   @Override
   public void displayRoutineWorkout(Workout workout, int position, int numRestDays) {
-    System.out.println(workout + ", " + position + ", " + numRestDays);
+    String result = "Workout Name: " + workout.name + "\n"
+        + "\t" + "Creator ID: " + workout.creatorId + "\n"
+        + "\t" + "Routine Position: " + position + "\n"
+        + "\t" + "Type: " + workout.workoutType + "\n"
+        + "\t" + "Duration: " + workout.duration + " minutes\n"
+        + "\t" + "Description: " + workout.description + "\n"
+        + "\t" + "Rest Days: " + numRestDays + "\n";
+
+    System.out.println(result);
   }
 
   @Override
-  public void displayExerciseLog(String exerciseLog) {
-    System.out.println(exerciseLog);
+  public void displayExerciseLog(ExerciseLog exerciseLog) {
+    String result = "Exercise Name: " + exerciseLog.name + "\n"
+        + "\t" + "Date Performed: " + exerciseLog.date + "\n"
+        + "\t" + "Weight Lifted: " + exerciseLog.weight + "\n"
+        + "\t" + "Reps Performed: " + exerciseLog.reps + "\n";
+
+    System.out.println(result);
   }
 
   @Override
@@ -70,17 +107,35 @@ public class ConsoleView implements FitnessView {
   }
 
   @Override
-  public void displayEquipment(String equipmentDetails) {
-    System.out.println(equipmentDetails);
+  public void displayEquipment(Equipment equipmentDetails) {
+    String result = "Equipment Name: " + equipmentDetails.name + "\n"
+        + "\t" + "Minimum Weight: " + equipmentDetails.minWeight + "\n"
+        + "\t" + "Maximum Weight: " + equipmentDetails.maxWeight + "\n"
+        + "\t" + "Usage Instructions: " + equipmentDetails.instructions + "\n";
+
+    System.out.println(result);
   }
 
   @Override
   public void displayUserDetails(User user) {
-    System.out.println(user);
+    String result = "Username: " + user.username + "\n"
+        + "\t" + "First Name: " + user.firstName + "\n"
+        + "\t" + "Last Name: " + user.lastName + "\n"
+        + "\t" + "Body Weight: " + user.bodyWeight + "\n"
+        + "\t" + "Age: " + user.age + "\n"
+        + "\t" + "Biological Sex: " + user.sex + "\n";
+
+    System.out.println(result);
   }
 
   @Override
   public void displayInstructorDetails(Instructor instructor) {
-    System.out.println(instructor);
+    String result = "Social Media Name: " + instructor.socialMediaName + "\n"
+        + "\t" + "First Name: " + instructor.firstName + "\n"
+        + "\t" + "Last Name: " + instructor.lastName + "\n"
+        + "\t" + "YouTube URL: " + instructor.youtubeUrl + "\n"
+        + "\t" + "Bio: " + instructor.bio + "\n";
+
+    System.out.println(result);
   }
 }

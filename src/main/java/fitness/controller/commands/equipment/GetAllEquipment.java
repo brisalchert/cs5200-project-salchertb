@@ -1,6 +1,7 @@
 package fitness.controller.commands.equipment;
 
 import fitness.controller.commands.Command;
+import fitness.model.Equipment;
 import fitness.model.FitnessModel;
 import fitness.view.FitnessView;
 import java.util.List;
@@ -11,10 +12,10 @@ import java.util.List;
 public class GetAllEquipment implements Command {
   @Override
   public void execute(FitnessModel model, FitnessView view) {
-    List<String> equipmentList = model.getAllEquipment();
+    List<Equipment> equipmentList = model.getAllEquipment();
     view.displayResultMessage("Showing all exercise equipment:");
 
-    for (String equipment : equipmentList) {
+    for (Equipment equipment : equipmentList) {
       view.displayEquipment(equipment);
     }
   }

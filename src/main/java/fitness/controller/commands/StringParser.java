@@ -46,6 +46,7 @@ import fitness.controller.commands.workout.UpdateExercise;
 import fitness.model.BiologicalSex;
 import fitness.model.Exercise;
 import fitness.model.ExerciseDifficulty;
+import fitness.model.ExerciseLog;
 import fitness.model.InvolvementLevel;
 import fitness.model.Routine;
 import fitness.model.Workout;
@@ -191,6 +192,8 @@ public class StringParser implements InputParser {
     if (parts.length != 4) {
       throw new IllegalArgumentException(errorMessage);
     }
+
+    parts[3] = parseEquipmentName(parts[3]);
 
     ExerciseDifficulty difficulty;
 
@@ -633,7 +636,14 @@ public class StringParser implements InputParser {
       throw new IllegalArgumentException(errorMessage);
     }
 
-    return new LogExercise(parts[0], date, weight, reps);
+    ExerciseLog log = ExerciseLog.getBuilder()
+        .name(parts[0])
+        .date(date)
+        .weight(weight)
+        .reps(reps)
+        .build();
+
+    return new LogExercise(log);
   }
 
   private Command parseGetUserDetails(String input) {
@@ -826,6 +836,14 @@ public class StringParser implements InputParser {
     } catch (NumberFormatException e) {
       throw new IllegalArgumentException("Invalid reps: " + input);
     }
+  }
+
+  private String parseEquipmentName(String input) {
+    if (input.equals("null")) {
+      return null;
+    }
+
+    return input;
   }
 
   private void validateNoArguments(String input) {

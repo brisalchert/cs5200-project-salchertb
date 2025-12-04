@@ -24,7 +24,7 @@ public class RemoveExercise implements Command {
 
   @Override
   public void execute(FitnessModel model, FitnessView view) {
-    model.removeExercise(workoutName, exerciseName);
+    model.removeExercise(exerciseName, workoutName);
     view.displayResultMessage(
         "Successfully removed exercise '" + exerciseName + "' from workout '" + workoutName + "'"
     );

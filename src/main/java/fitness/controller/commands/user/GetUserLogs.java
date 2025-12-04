@@ -1,6 +1,7 @@
 package fitness.controller.commands.user;
 
 import fitness.controller.commands.Command;
+import fitness.model.ExerciseLog;
 import fitness.model.FitnessModel;
 import fitness.view.FitnessView;
 import java.util.List;
@@ -11,10 +12,10 @@ import java.util.List;
 public class GetUserLogs implements Command {
   @Override
   public void execute(FitnessModel model, FitnessView view) {
-    List<String> logs = model.getUserLogs();
+    List<ExerciseLog> logs = model.getUserLogs();
     view.displayResultMessage("Showing logs for user '" + model.getUserDetails().username + "':");
 
-    for (String log : logs) {
+    for (ExerciseLog log : logs) {
       view.displayExerciseLog(log);
     }
   }

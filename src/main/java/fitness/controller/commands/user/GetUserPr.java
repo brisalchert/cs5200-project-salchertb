@@ -1,6 +1,7 @@
 package fitness.controller.commands.user;
 
 import fitness.controller.commands.Command;
+import fitness.model.ExerciseLog;
 import fitness.model.FitnessModel;
 import fitness.view.FitnessView;
 
@@ -22,10 +23,12 @@ public class GetUserPr implements Command {
 
   @Override
   public void execute(FitnessModel model, FitnessView view) {
-    String log = model.getUserPr(exerciseName);
+    ExerciseLog log = model.getUserPr(exerciseName);
 
     if (log == null) {
-      view.displayErrorMessage("No recorded log exists for exercise '" + exerciseName + "'");
+      view.displayErrorMessage(
+          "No recorded log with non-null weight lifted exists for exercise '" + exerciseName + "'"
+      );
     } else {
       view.displayExerciseLog(log);
     }
