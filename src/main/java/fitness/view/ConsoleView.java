@@ -15,10 +15,29 @@ import fitness.model.Workout;
  */
 public class ConsoleView implements FitnessView {
   @Override
-  public void displayMainMenu() {
+  public void displayWelcomeMessage() {
     System.out.println("Welcome to the Fitness Tracker!");
-    System.out.println("Enter a command below to get started ('quit' to exit):");
-    System.out.println();
+  }
+
+  @Override
+  public void displayMainMenu() {
+    System.out.println(
+        "-".repeat(120) + "\n"
+            + "Type \"help\" followed by one of the following categories for available commands:\n"
+            + "- \"equipment\": Commands related to exercise equipment\n"
+            + "- \"exercise\": Commands related to exercises\n"
+            + "- \"instructor\": Commands related to fitness instructors\n"
+            + "- \"muscle\": Commands related to muscles\n"
+            + "- \"routine\": Commands related to workout routines\n"
+            + "- \"user\": Commands related to user account\n"
+            + "- \"workout\": Commands related to workouts\n"
+            + "\nEnter the \"log in\" command with valid credentials for full access to all "
+            + "commands\n"
+            + "Enter the \"sign up\" command with new credentials to create an account\n"
+            + "\nThis menu can be displayed at any time by entering \"menu\"\n"
+            + "-".repeat(120) + "\n"
+            + "Enter a command below to get started ('quit' to exit):"
+    );
   }
 
   @Override

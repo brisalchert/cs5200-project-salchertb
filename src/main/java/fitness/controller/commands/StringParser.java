@@ -6,6 +6,13 @@ import fitness.controller.commands.exercise.CreateExercise;
 import fitness.controller.commands.exercise.GetAllExercises;
 import fitness.controller.commands.exercise.GetRoutinesWithExercise;
 import fitness.controller.commands.exercise.RemoveTargetMuscle;
+import fitness.controller.commands.help.ShowEquipmentCommands;
+import fitness.controller.commands.help.ShowExerciseCommands;
+import fitness.controller.commands.help.ShowInstructorCommands;
+import fitness.controller.commands.help.ShowMuscleCommands;
+import fitness.controller.commands.help.ShowRoutineCommands;
+import fitness.controller.commands.help.ShowUserCommands;
+import fitness.controller.commands.help.ShowWorkoutCommands;
 import fitness.controller.commands.instructor.GetAllInstructors;
 import fitness.controller.commands.instructor.GetInstructorDetails;
 import fitness.controller.commands.instructor.GetInstructorRoutines;
@@ -89,6 +96,14 @@ public class StringParser implements InputParser {
   }
 
   private void initCommands() {
+    commandMap.put("menu", this::parseShowMenu);
+    commandMap.put("help equipment", this::parseShowEquipmentCommands);
+    commandMap.put("help exercise", this::parseShowExerciseCommands);
+    commandMap.put("help instructor", this::parseShowInstructorCommands);
+    commandMap.put("help muscle", this::parseShowMuscleCommands);
+    commandMap.put("help routine", this::parseShowRoutineCommands);
+    commandMap.put("help user", this::parseShowUserCommands);
+    commandMap.put("help workout", this::parseShowWorkoutCommands);
     commandMap.put("get all equipment", this::parseGetAllEquipment);
     commandMap.put("get num muscles", this::parseGetNumMuscles);
     commandMap.put("get workouts for group", this::parseGetWorkoutsForGroup);
@@ -132,6 +147,54 @@ public class StringParser implements InputParser {
     commandMap.put("get instructor workouts", this::parseGetInstructorWorkouts);
     commandMap.put("get instructor routines", this::parseGetInstructorRoutines);
     commandMap.put("get all instructors", this::parseGetAllInstructors);
+  }
+
+  private Command parseShowMenu(String input) {
+    validateNoArguments(input);
+
+    return new ShowMenu();
+  }
+
+  private Command parseShowEquipmentCommands(String input) {
+    validateNoArguments(input);
+
+    return new ShowEquipmentCommands();
+  }
+
+  private Command parseShowExerciseCommands(String input) {
+    validateNoArguments(input);
+
+    return new ShowExerciseCommands();
+  }
+
+  private Command parseShowInstructorCommands(String input) {
+    validateNoArguments(input);
+
+    return new ShowInstructorCommands();
+  }
+
+  private Command parseShowMuscleCommands(String input) {
+    validateNoArguments(input);
+
+    return new ShowMuscleCommands();
+  }
+
+  private Command parseShowRoutineCommands(String input) {
+    validateNoArguments(input);
+
+    return new ShowRoutineCommands();
+  }
+
+  private Command parseShowUserCommands(String input) {
+    validateNoArguments(input);
+
+    return new ShowUserCommands();
+  }
+
+  private Command parseShowWorkoutCommands(String input) {
+    validateNoArguments(input);
+
+    return new ShowWorkoutCommands();
   }
 
   private Command parseGetAllEquipment(String input) {

@@ -40,6 +40,7 @@ public class SynchronousController implements FitnessController {
     getConnection(scanner);
 
     view.displayResultMessage("Database connection successfully established!");
+    view.displayWelcomeMessage();
     view.displayMainMenu();
 
     while (scanner.hasNextLine()) {
