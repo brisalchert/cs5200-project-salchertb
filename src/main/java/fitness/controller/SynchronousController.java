@@ -67,6 +67,8 @@ public class SynchronousController implements FitnessController {
       view.displayResultMessage("Database connection successfully closed");
     } catch (SQLException e) {
       view.displayErrorMessage("Error closing database connection: " + e.getMessage());
+    } finally {
+      scanner.close();
     }
   }
 
